@@ -1,0 +1,7 @@
+GenAi code using Langchain and Python Flask
+
+Have used google gemini model
+
+The requirements canbe installed using pip install -r requirements.txt
+
+the .env file holds the GOOGLE_API_KEY

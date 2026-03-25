@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LangChain Flask App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main>
+        <section class="card">
+            <h1>Langchain GenAI Flask App</h1>
+            <form action="/" method="post" id="promptForm">
+                <div>
+                    <label for="prompt">Prompt</label>
+                    <input type="text" id="prompt" name="prompt" value="{{ prompt or '' }}" placeholder="Enter your prompt here">
+                </div>
+
+                <div>
+                    <label for="answer">Answer</label>
+                    <textarea id="answer" name="answer" readonly placeholder="Answer will appear here">{{ answer or '' }}</textarea>
+                </div>
+
+                <div class="actions">
+                    <button type="submit">Submit</button>
+                    <button type="button" id="clearBtn">Clear</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        const promptInput = document.getElementById("prompt");
+        const answerInput = document.getElementById("answer");
+        const clearBtn = document.getElementById("clearBtn");
+
+        clearBtn.addEventListener("click", function () {
+            promptInput.value = "";
+            answerInput.value = "";
+            promptInput.focus();
+        });
+    </script>
+</body>
+</html>
